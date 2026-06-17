@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Kalkulator Jaman Gawul</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      /* UBAH DI SINI: 100% auto = pas lebar, tinggi ngikutin rasio */
+      background: url('https://www.image2url.com/r2/default/images/1781731549491-19062b2c-4218-4e2c-bca1-be6320c269d7.jpg') no-repeat top center;
+      background-size: 100% auto;
+      background-attachment: scroll;
+      background-color: #f5f5f5;
+      transition: background 0.3s;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 24px 20px;
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+      text-align: center;
+      transition: 0.3s;
+      position: relative;
+      width: 92%;
+      max-width: 400px;
+      margin: 20px 0;
+    }
+    h3 { 
+      margin: 30px 0 15px 0; 
+      font-size: 22px;
+    }
+    input[type="number"] {
+      width: 100%;
+      margin: 8px 0;
+      padding: 14px;
+      font-size: 17px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .btn-group {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .operasi-btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      background: #007bff;
+      color: white;
+      padding: 16px 0;
+      font-size: 20px;
+      font-weight: 600;
+      touch-action: manipulation;
+    }
+    .operasi-btn:active { 
+      background: #0056b3; 
+      transform: scale(0.95);
+    }
+    #hasil { 
+      margin-top: 16px; 
+      font-weight: 600;
+      font-size: 18px;
+      min-height: 28px;
+      word-wrap: break-word;
+    }
+    .toggle-dark {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #333;
+      font-size: 16px;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Dark mode */
+    body.dark {
+      background-color: #121212;
+    }
+    body.dark .container {
+      background: rgba(30, 30, 30, 0.9);
+      color: #e0e0e0;
+    }
+    body.dark input {
+      background: #2d2d2d;
+      border: 1px solid #444;
+      color: #e0e0e0;
+    }
+    body.dark .operasi-btn { background: #0d6efd; }
+    body.dark .operasi-btn:active { background: #0b5ed7; }
+    body.dark .toggle-dark {
+      background: #e0e0e0;
+      color: #121212;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="toggle-dark" onclick="toggleDark()">🌙</button>
+    <h3>Kalkulator</h3>
+    
+    <input type="number" id="num1" placeholder="Angka pertama" inputmode="decimal">
+    <input type="number" id="num2" placeholder="Angka kedua" inputmode="decimal">
+    
+    <div class="btn-group">
+      <button class="operasi-btn" onclick="hitung('tambah')">+</button>
+      <button class="operasi-btn" onclick="hitung('kurang')">−</button>
+      <button class="operasi-btn" onclick="hitung('kali')">×</button>
+      <button class="operasi-btn" onclick="hitung('bagi')">÷</button>
+    </div>
+    
+    <div id="hasil"></div>
+  </div>
+
+  <script>
+    let tambah = (x, y) => x + y;
+    let kurang = (x, y) => x - y;
+    let kali = (x, y) => x * y;
+    let bagi = (x, y) => {
+        if (y == 0) return "Error: goblok, mana bisa dibagi nol";
+        else return x / y;
+    };
+
+    function hitung(operasi) {
+      let num1 = parseFloat(document.getElementById('num1').value);
+      let num2 = parseFloat(document.getElementById('num2').value);
+      let hasilDiv = document.getElementById('hasil');
+      
+      if (isNaN(num1) || isNaN(num2)) {
+        hasilDiv.textContent = "Masukin angka dulu tolol";
+        return;
+      }
+
+      let hasil;
+      switch (operasi) {
+        case 'tambah': hasil = `${num1} + ${num2} = ${tambah(num1, num2)}`; break;
+        case 'kurang': hasil = `${num1} − ${num2} = ${kurang(num1, num2)}`; break;
+        case 'kali': hasil = `${num1} × ${num2} = ${kali(num1, num2)}`; break;
+        case 'bagi': hasil = `${num1} ÷ ${num2} = ${bagi(num1, num2)}`; break;
+      }
+      hasilDiv.textContent = hasil;
+    }
+
+    function toggleDark() {
+      document.body.classList.toggle('dark');
+      let btn = document.querySelector('.toggle-dark');
+      btn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+    }
+  </script>
+</body>
+</html>
